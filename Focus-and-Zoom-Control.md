@@ -1,5 +1,18 @@
+# Introduction
+
 Control of the focus and zoom knobs of the microscope is handled in the FocusControl.py file. The documentation used to develop this code is located in `documentation/Second_Generation_Controller_Protocol_v1.0.pdf`. Several odd behaviors were encountered during development. Please read this page before attempting to modify the code.
 
+## General Functionality
+
+The `FocusController` class exposes the functionality of the serial command interface provided by the motor controller in a simple manner. The user can read and set both acceleration and velocity values for the motors. They can retrieve the current position of the motors and move them to specified positions. This class also exposes the "increment" functionality provided by the serial interface, so that the user can move the motors by small increments. 
+
+This class reads the limit values of the two motors on startup and attempts to prevent the user from moving the motors past their limits. Values passed to the `setZoom`, `setFocus`, `incrementZoom` and `incrementFocus` functions are expected to be scaled to the range [0.0, 1.0], which maps to the minimum and maximum values for the motors. 
+
+The values read from and sent to the controller for acceleration and velocity values are raw, uncorrected values. They are not scaled like the values for the current position of the motor.
+
+## Notes and Odd Behavior
+
+- The motor controller will not save any changes made to the acceleration and velocity values. There is a way to save these values from the serial interface, but I see no reason to do that when they can just as easily be saved on the computer and set at startup time. 
 - I didn't find any documentation on the exact specifications of the serial connection used by the controller. A baud rate of 38400 seems to work though.
 - The controller will echo back your command when it is sent. If you send too many commands per second, the command it echos back will sometimes be corrupted. I suspect that there is something wrong with the code on the controllers end. Everything seems to work fine if you don't send commands more than once every 50 milliseconds.
 - Motor 1 is the zoom motor and motor 2 is the focus motor (when referenced in the documentation).
