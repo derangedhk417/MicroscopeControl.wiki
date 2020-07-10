@@ -10,6 +10,9 @@ This class reads the limit values of the two motors on startup and attempts to p
 
 The values read from and sent to the controller for acceleration and velocity values are raw, uncorrected values. They are not scaled like the values for the current position of the motor.
 
+Operations that take more than 100 ms (such as moving a motor), have an optional callback parameter. When this parameter is specified, these operations will return immediately and will call the specified callback function when the operation completes.
+
+
 ## Notes and Odd Behavior
 
 - The motor controller will not save any changes made to the acceleration and velocity values. There is a way to save these values from the serial interface, but I see no reason to do that when they can just as easily be saved on the computer and set at startup time. 
