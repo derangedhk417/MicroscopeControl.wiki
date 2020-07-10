@@ -1,0 +1,16 @@
+# Introduction
+
+Control of the XY stage is handled by the StageControl.py file. The documentation used to write this code is in `documentation/stage_Operations_and_Programming_Manual.pdf`. Documentation of the serial interface starts at page 25. The documentation appears to be correct and no odd behavior was encountered during development. 
+
+## General Functionality
+
+The `StageController` class uses the serial interface provided by the controller box attached to the stage. It provides functionality for moving the stage, settings its maximum velocity, setting its acceleration and reading its current position. The class also has functions for setting the sensitivity of the joystick connected to the controller. The `setLimits` function will set the range of motion of the stage in millimeters. At the time of this writing, the code was written to automatically set the limits so that the stage cannot run into the supports that hold up the microscope optics. 
+
+The `setLimits` function automatically saves limit values to the controller. It will enforce those limits internally, even when power cycled and disconnected from the computer.
+
+Operations that take more than 100 ms (such as moving the stage), have an optional callback parameter. When this parameter is specified, these operations will return immediately and will call the specified callback function when the operation completes.
+
+## Notes
+
+- The controller appears to queue commands sent to it. This means that you can send a movement command while another command is still in process and it appears to execute it when the first command ends. 
+- The class is implemented so that it will not return until movement operations are complete. 
