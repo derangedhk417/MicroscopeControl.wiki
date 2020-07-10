@@ -70,7 +70,7 @@ Returns the position in millimeters of both stage axes in the order x, y.
 
 ### Focus/Zoom Functions
 
-`focus.getLimits`
+`focus.getLimits()`
 
 Returns the position limits of the zoom and focus motors in order. These values are integers in some arbitrary units. I am assuming that these are motor steps.
 
@@ -100,5 +100,15 @@ Sets the maximum value for the velocity of the zoom motor in arbitrary units.
 
 **Note:** The six functions listed above also exist for the focus motor, just replace `Zoom` with `Focus` in the function name.
 
+`focus.getZoom()`
 
+Returns the current position of the zoom motor in units where 0.0 is the minimum value for the motor and 1.0 is the maximum value for the motor.
+
+`focus.getFocus()`
+
+Returns the current position of the focus motor in units where 0.0 is the minimum value for the motor and 1.0 is the maximum value for the motor.
+
+`focus.incrementZoom(float value, fn callback=None)`
+
+Increment the current position of the zoom motor by this value. This function can take some time to execute because it physically moves the motor. 
 
