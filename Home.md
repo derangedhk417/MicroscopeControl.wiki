@@ -94,3 +94,11 @@ Sets the acceleration of the zoom motor in the same arbitrary units.
 
 Sets the acceleration of the zoom motor in the same arbitrary units.
 
+`focus.setZoomMaxVelocity(int value)`
+
+Sets the maximum value for the velocity of the zoom motor in arbitrary units.
+
+**Note:** The six functions listed above also exist for the focus motor, just replace `Zoom` with `Focus` in the function name.
+
+
+
