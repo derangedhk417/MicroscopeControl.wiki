@@ -4,7 +4,7 @@ This wiki is primarily concerned with documenting all of the quirks and unexpect
 
 ## Available Functions
 
-What follows is a list of available functions exposed by the MicroscopeController class. Many of these functions take a significant amount of time to execute because they do not return until the physical device has stopped moving. These functions provide an asynchronous callback functionality. See below for details.
+What follows is a list of available functions exposed by the `MicroscopeController` class. Many of these functions take a significant amount of time to execute because they do not return until the physical device has stopped moving. These functions provide an asynchronous callback functionality. See below for details.
 
 ### Camera Functions
 
