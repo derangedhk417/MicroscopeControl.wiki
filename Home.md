@@ -30,4 +30,24 @@ Retrieves a frame from the camera as a NumPy ndarray. This will have shape `(hei
 
 ### Stage Functions
 
+`stage.getAxisStatus(self, str axis)`
+
+Returns `True` if the specified axis is moving and `False` if it is idle. Axis must be `"x"` or `"y"`.
+
+`stage.moveTo(self, int x, int y, fn callback=None)`
+
+Moves the stage to the specified x and y coordinate in millimeters. If a callback function is specified, this function will return immediately and will call the specified callback with no arguments when the stage finishes moving. If no callback is specified, this function will not return until the stage finished moving.
+
+`stage.moveDelta(self, int x, int y, fn callback=None)`
+
+Moves the stage relative to its current position. Input values should be in millimeters. The callback function should take not arguments, if specified.
+
+`stage.setAcceleration(self, int x, int y)`
+
+Sets the amount of time in milliseconds that each axis should take to accelerate to its maximum velocity when a move is executed. This function returns quickly and does not have a callback option.
+
+`stage.setJoystickSensitivity(self, float coarse, float fine)`
+
+Sets the sensitivity of the physical joystick on the axis controller. The specified values should be between 0.1 and 100. They represent a percentage of the default values for the joystick. The `coarse` argument will apply when the joystick's fine adjustment mode has not been toggled on with the button on it. The `fine` argument applies otherwise.
+
 
