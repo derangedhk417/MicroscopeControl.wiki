@@ -24,13 +24,13 @@ This will cause the camera to automatically adjust its exposure time until the i
 
 This will turn off the automatic exposure adjustment. I still need to implement manual exposure adjustment.
 
-`camera.getFrame(convert=False)`
+`NumPy.ndarray camera.getFrame(convert=False)`
 
 Retrieves a frame from the camera as a NumPy ndarray. This will have shape `(height, width, 3)`. By default, the channels will be ordered BGR. If you pass `convert=True` as an argument, this function will return an array with channels ordered RGB.
 
 ### Stage Functions
 
-`stage.getAxisStatus(str axis)`
+`bool stage.getAxisStatus(str axis)`
 
 Returns `True` if the specified axis is moving and `False` if it is idle. Axis must be `"x"` or `"y"`.
 
@@ -64,51 +64,62 @@ Sets the motion limits on the stage, in millimeters. The first argument should b
 
 Moves the stage back to position 0, 0.
 
-`stage.getPosition()`
+`(float, float) stage.getPosition()`
 
 Returns the position in millimeters of both stage axes in the order x, y.
 
 ### Focus/Zoom Functions
 
-`focus.getLimits()`
+`(int, int) focus.getLimits()`
 
 Returns the position limits of the zoom and focus motors in order. These values are integers in some arbitrary units. I am assuming that these are motor steps.
 
-`focus.getZoomAcceleration()`
+`int focus.getZoomAcceleration()`
 
 Returns the acceleration value for the zoom motor in arbitrary integer units. This is probably in motor steps per second squared, but I have not confirmed this.
 
-`focus.getZoomInitialVelocity()`
+`int focus.getZoomInitialVelocity()`
 
 Returns the initial velocity of the zoom motor (when it starts moving). This is also in unknown integer units.
 
-`focus.getZoomMaxVelocity()`
+`int focus.getZoomMaxVelocity()`
 
 Returns the maximum velocity that the zoom motor reaches at its fastest. This is also in unknown integer units.
 
-`focus.setZoomAcceleration(int value)`
+`int focus.setZoomAcceleration(int value)`
 
 Sets the acceleration of the zoom motor in the same arbitrary units.
 
-`focus.setZoomInitialVelocity(int value)`
+`int focus.setZoomInitialVelocity(int value)`
 
 Sets the acceleration of the zoom motor in the same arbitrary units.
 
-`focus.setZoomMaxVelocity(int value)`
+`int focus.setZoomMaxVelocity(int value)`
 
 Sets the maximum value for the velocity of the zoom motor in arbitrary units.
 
 **Note:** The six functions listed above also exist for the focus motor, just replace `Zoom` with `Focus` in the function name.
 
-`focus.getZoom()`
+`float focus.getZoom()`
 
 Returns the current position of the zoom motor in units where 0.0 is the minimum value for the motor and 1.0 is the maximum value for the motor.
 
-`focus.getFocus()`
+`float focus.getFocus()`
 
 Returns the current position of the focus motor in units where 0.0 is the minimum value for the motor and 1.0 is the maximum value for the motor.
 
-`focus.incrementZoom(float value, fn callback=None)`
+`int focus.incrementZoom(float value, fn callback=None)`
 
-Increment the current position of the zoom motor by this value. This function can take some time to execute because it physically moves the motor. 
+Increment the current position of the zoom motor by this value [0.0, 1.0]. This function can take some time to execute because it physically moves the motor. This function will return the number of arbitrary units that it moved by. If you specify a callback function it will return immediately and will pass the number of units that it moved by to the callback function.
 
+`int focus.incrementFocus(float value, fn callback=None)`
+
+Increment the current position of the focus motor by this value [0.0, 1.0]. This function can take some time to execute because it physically moves the motor. This function will return the number of arbitrary units that it moved by. If you specify a callback function it will return immediately and will pass the number of units that it moved by to the callback function.
+
+`focus.setZoom(float value, corrected=True, fn callback=None)`
+
+Sets the current position of the zoom motor in units where 0.0 is the minimum value and 1.0 is the maximum value. If `corrected=True`, this function will move the motor to its home position (0.0), before moving to the specified position. This results in better repeatability than simply moving directly to that position. 
+
+`focus.setFocus(float value, corrected=True, fn callback=None)`
+
+Sets the current position of the focus motor in units where 0.0 is the minimum value and 1.0 is the maximum value. If `corrected=True`, this function will move the motor to its home position (0.0), before moving to the specified position. This results in better repeatability than simply moving directly to that position. 
