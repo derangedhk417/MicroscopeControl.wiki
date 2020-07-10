@@ -50,4 +50,12 @@ Sets the amount of time in milliseconds that each axis should take to accelerate
 
 Sets the sensitivity of the physical joystick on the axis controller. The specified values should be between 0.1 and 100. They represent a percentage of the default values for the joystick. The `coarse` argument will apply when the joystick's fine adjustment mode has not been toggled on with the button on it. The `fine` argument applies otherwise.
 
+`stage.setMaxSpeed(self, float x, float y)`
+
+Sets the maximum speed of the x and y axes in millimeters per second. The maximum value is 7.5 for both axes. This appears to be the top speed that the stage accelerates to when it starts moving.
+
+`stage.setLimits(self, [int, int] x, [int, int] y)`
+
+Sets the motion limits on the stage, in millimeters. The first argument should be a list where the first element is the minimum value on the x-axis and the second element is the maximum value on the x-axis. The second argument is in the same format, except that it applies to the y-axis. When this function is called, the limits will be saved into permanent memory on the stage controller. From then on, it will enforce these limits until they are reset. This applies regardless of whether or not you power cycle the controller and whether or not it is connected to the computer.
+
 
