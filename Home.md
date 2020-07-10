@@ -68,3 +68,29 @@ Moves the stage back to position 0, 0.
 
 Returns the position in millimeters of both stage axes in the order x, y.
 
+### Focus/Zoom Functions
+
+`focus.getLimits`
+
+Returns the position limits of the zoom and focus motors in order. These values are integers in some arbitrary units. I am assuming that these are motor steps.
+
+`focus.getZoomAcceleration()`
+
+Returns the acceleration value for the zoom motor in arbitrary integer units. This is probably in motor steps per second squared, but I have not confirmed this.
+
+`focus.getZoomInitialVelocity()`
+
+Returns the initial velocity of the zoom motor (when it starts moving). This is also in unknown integer units.
+
+`focus.getZoomMaxVelocity()`
+
+Returns the maximum velocity that the zoom motor reaches at its fastest. This is also in unknown integer units.
+
+`focus.setZoomAcceleration(int value)`
+
+Sets the acceleration of the zoom motor in the same arbitrary units.
+
+`focus.setZoomInitialVelocity(int value)`
+
+Sets the acceleration of the zoom motor in the same arbitrary units.
+
