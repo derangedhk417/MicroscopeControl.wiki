@@ -8,54 +8,63 @@ What follows is a list of available functions exposed by the MicroscopeControlle
 
 ### Camera Functions
 
-`camera.startCapture(self)`
+`camera.startCapture()`
 
 This needs to be called to put the camera driver in a state where it can take images.
 
-`camera.endCapture(self)`
+`camera.endCapture()`
 
 Call this when you're done taking images. I'm not certain whether or not this is important.
 
-`camera.enableAutoExposure(self)`
+`camera.enableAutoExposure()`
 
 This will cause the camera to automatically adjust its exposure time until the image is not excessively bright or dark.
 
-`camera.disableAutoExposure(self)`
+`camera.disableAutoExposure()`
 
 This will turn off the automatic exposure adjustment. I still need to implement manual exposure adjustment.
 
-`camera.getFrame(self, convert=False)`
+`camera.getFrame(convert=False)`
 
 Retrieves a frame from the camera as a NumPy ndarray. This will have shape `(height, width, 3)`. By default, the channels will be ordered BGR. If you pass `convert=True` as an argument, this function will return an array with channels ordered RGB.
 
 ### Stage Functions
 
-`stage.getAxisStatus(self, str axis)`
+`stage.getAxisStatus(str axis)`
 
 Returns `True` if the specified axis is moving and `False` if it is idle. Axis must be `"x"` or `"y"`.
 
-`stage.moveTo(self, int x, int y, fn callback=None)`
+`stage.moveTo(int x, int y, fn callback=None)`
 
 Moves the stage to the specified x and y coordinate in millimeters. If a callback function is specified, this function will return immediately and will call the specified callback with no arguments when the stage finishes moving. If no callback is specified, this function will not return until the stage finished moving.
 
-`stage.moveDelta(self, int x, int y, fn callback=None)`
+`stage.moveDelta(int x, int y, fn callback=None)`
 
 Moves the stage relative to its current position. Input values should be in millimeters. The callback function should take not arguments, if specified.
 
-`stage.setAcceleration(self, int x, int y)`
+`stage.setAcceleration(int x, int y)`
 
 Sets the amount of time in milliseconds that each axis should take to accelerate to its maximum velocity when a move is executed. This function returns quickly and does not have a callback option.
 
-`stage.setJoystickSensitivity(self, float coarse, float fine)`
+`stage.setJoystickSensitivity(float coarse, float fine)`
 
 Sets the sensitivity of the physical joystick on the axis controller. The specified values should be between 0.1 and 100. They represent a percentage of the default values for the joystick. The `coarse` argument will apply when the joystick's fine adjustment mode has not been toggled on with the button on it. The `fine` argument applies otherwise.
 
-`stage.setMaxSpeed(self, float x, float y)`
+`stage.setMaxSpeed(float x, float y)`
 
 Sets the maximum speed of the x and y axes in millimeters per second. The maximum value is 7.5 for both axes. This appears to be the top speed that the stage accelerates to when it starts moving.
 
-`stage.setLimits(self, [int, int] x, [int, int] y)`
+`stage.setLimits([int, int] x, [int, int] y)`
 
 Sets the motion limits on the stage, in millimeters. The first argument should be a list where the first element is the minimum value on the x-axis and the second element is the maximum value on the x-axis. The second argument is in the same format, except that it applies to the y-axis. When this function is called, the limits will be saved into permanent memory on the stage controller. From then on, it will enforce these limits until they are reset. This applies regardless of whether or not you power cycle the controller and whether or not it is connected to the computer.
 
+**Note:** As of this writing, these limits are set when the `MicroscopeController` object is instantiated. They default to `[-50, 50], [-50, 37]`, which is sufficient to prevent the stage from running into the supports that hold up the optics.
+
+`stage.home(fn callback=None)`
+
+Moves the stage back to position 0, 0.
+
+`stage.getPosition()`
+
+Returns the position in millimeters of both stage axes in the order x, y.
 
