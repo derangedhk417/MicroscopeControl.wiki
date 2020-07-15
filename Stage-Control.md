@@ -1,6 +1,6 @@
 # Introduction
 
-Control of the XY stage is handled by the StageControl.py file. The documentation used to write this code is in `documentation/stage_Operations_and_Programming_Manual.pdf`. Documentation of the serial interface starts at page 25. The documentation appears to be correct and no odd behavior was encountered during development. 
+Control of the XY stage is handled by the StageControl.py file. The documentation used to write this code is in `documentation/stage_Operations_and_Programming_Manual.pdf`. Documentation of the serial interface starts at page 25. 
 
 ## General Functionality
 
@@ -12,6 +12,7 @@ Operations that take more than 100 ms (such as moving the stage), have an option
 
 ## Notes
 
+- The listed "shortcuts" for certain commands that can be sent over a serial connection will randomly cause an "Unrecognized Command response". Sometimes they work and sometimes they don't. Avoid using them.
 - The controller appears to queue commands sent to it. This means that you can send a movement command while another command is still in process and it appears to execute it when the first command ends. 
 - The class is implemented so that it will not return until movement operations are complete. 
 - Bit flags are listed in Little-Endian format in the documentation for the stage. For example, bit 0 of a flag register can be read with `flags & 0b00000001`. This is in contrast with the focus/zoom controller, which lists the bit order in Big-Endian format.
