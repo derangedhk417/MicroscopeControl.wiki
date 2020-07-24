@@ -116,7 +116,7 @@ This steps are carried out on the full resolution image.
 [[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_19.png|alt=leveled]]
 
 
-- A final contrast image is computed using the definition from the paper **INSERT LINK**.
+- A final contrast image is computed using the definition from the paper **INSERT LINK**. A list of contrast values is extracted from within the computed contours. This information is used later when determining the distribution of contrast values within flakes.
 
 [[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_20.png|alt=leveled]]
 
