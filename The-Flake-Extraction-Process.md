@@ -84,3 +84,43 @@ The actual number of steps necessary to produce the final result is closer to 40
 [[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_13.png|alt=bg_subtracted]]
 
 **Note:** This image is greyscale, but its intensity values have been mapped to the matplotlib default colormap in order to make the features more distinct.
+
+## Steps 4-6
+
+This steps are carried out on the full resolution image.
+
+- Every pixel below a "noise threshold" is set to zero.
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_14.png|alt=noise_threshold]]
+
+
+- The image is leveled
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_15.png|alt=leveled]]
+
+
+- The image is eroded with a 7x7 elliptical filter. This removes any small islands that may not have been removed by the noise threshold. It also results in the contours being inside of the actual flakes. This reduces the amount of background that makes in into the final contrast statistics. Without this under-estimation of flake boundaries, more background around the edges of flakes would make it into the final statistics.
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_16.png|alt=leveled]]
+
+
+- The image is bordered to ensure that flakes cut off at the edge of the image are contoured correctly.
+
+- Canny edge detection is run on the image.
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_18.png|alt=leveled]]
+
+
+- The edges are dilated with a 2x2 elliptical filter.
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_19.png|alt=leveled]]
+
+
+- A final contrast image is computed using the definition from the paper **INSERT LINK**.
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_20.png|alt=leveled]]
+
+
+**The Final Contours**
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_21.png|alt=leveled]]
