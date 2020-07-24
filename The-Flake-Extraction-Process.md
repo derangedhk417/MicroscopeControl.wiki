@@ -20,28 +20,67 @@ The actual number of steps necessary to produce the final result is closer to 40
 **Note:** Many of the images displayed below are not true color, because conversions from RGB to BGR and to HSV are involved in parts of this process.
 
 ## Steps 1-3
+**Original Image Used for this Documentation**
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_1.png|alt=original_image]]
 
 - The image is down-scaled by a factor of 5 on each axis and converted to HSV.
-[[www.placeholder.com/img.png|alt=downscaled_and_hsv]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_2.png|alt=downscaled_and_hsv]]
+
+
 - Fast non-local means denoising with a strength parameter of 30 is applied.
-[[www.placeholder.com/img.png|alt=denoised]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_3.png|alt=denoised]]
+
+
 - A Laplacian filter with a kernel size of 3x3 is applied to the image. The maximum of this across the H, S and V channels is taken in order to convert this into a single channel.
-[[www.placeholder.com/img.png|alt=laplacian]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_4.png|alt=laplacian]]
+
+
 - All pixels with a Laplacian of less than 28 are set to zero. This value seems to work universally. You may have to experiment with it if you run into issues.
-[[www.placeholder.com/img.png|alt=laplacian_removed]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_5.png|alt=laplacian_removed]]
+
+
 - The image is dilated using a 4x4 elliptical filter. This closes any gaps that may be present and ensures that the contours do not under-fit the flakes (therefore negatively effecting the background measurement).
-[[www.placeholder.com/img.png|alt=4x4_dilate]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_6.png|alt=4x4_dilate]]
+
+
 - The image is then eroded using a 4x4 elliptical filter. This ensures that any extremely small islands or noise that survived the other filtering processes are removed.
-[[www.placeholder.com/img.png|alt=4x4_erode]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_7.png|alt=4x4_erode]]
+
+
 - The image is the "leveled". This refers to setting all pixels with a value greater than zero to one. This is necessary to make edge detection simple.
-[[www.placeholder.com/img.png|alt=leveled]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_8.png|alt=leveled]]
+
+
 - A small border is added to the edges of the image. This ensures that flakes cut off at the edges of the image will be correctly processed by the contouring algorithm.
-[[www.placeholder.com/img.png|alt=bordered]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_9.png|alt=bordered]]
+
+
 - Canny edge detection with a lower threshold of zero and an upper threshold of 1 is applied. This does an excellent job of extracting edges at this point. 
-[[www.placeholder.com/img.png|alt=edged]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_10.png|alt=edged]]
+
+
 - The edges are dilated using a 2x2 elliptical filter to close any holes that may be present in the edges. This is necessary for the contour extraction algorithm to work correctly.
-[[www.placeholder.com/img.png|alt=2x2_dilated]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_11.png|alt=2x2_dilated]]
+
+
 - Contours are extracted from the edges created in the last step and a mask image is created where all pixels containing an image feature (non-background element) are set to 1. 
-[[www.placeholder.com/img.png|alt=mask]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_12.png|alt=mask]]
+
+
 - The background color is computed by averaging all pixels that are not covered by the mask. A background subtracted image is constructed by subtracting this background color from the original image and then converting the result to greyscale.
-[[www.placeholder.com/img.png|alt=bg_subtracted]]
+
+[[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_13.png|alt=bg_subtracted]]
+
+**Note:** This image is greyscale, but its intensity values have been mapped to the matplotlib default colormap in order to make the features more distinct.
