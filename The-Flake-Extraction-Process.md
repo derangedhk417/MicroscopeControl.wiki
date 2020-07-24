@@ -1,0 +1,47 @@
+# Introduction
+
+This page attempts to describe the process used to extract flake geometry from an image in as much detail as possible.
+
+## The Process
+
+The flake extraction process can be loosely broken into the following steps.
+
+1) Remove noise and determine where image features are located.
+2) Contour these image features.
+3) Make out the image features and determine the background color by averaging what remains.
+4) Subtract the background from the image and set all pixels below a certain threshold value to zero.
+5) Contour what remains, filtering out everything below a certain size threshold.
+6) Calculate the contrast value for each flake.
+7) Write the contour data, bounding rectangles and contrast values for each flake into a dictionary.
+8) Write this dictionary to a json file with the same name as the image file.
+
+The actual number of steps necessary to produce the final result is closer to 40. 
+
+**Note:** Many of the images displayed below are not true color, because conversions from RGB to BGR and to HSV are involved in parts of this process.
+
+## Steps 1-3
+
+- The image is down-scaled by a factor of 5 on each axis and converted to HSV.
+[[www.placeholder.com/img.png|alt=downscaled_and_hsv]]
+- Fast non-local means denoising with a strength parameter of 30 is applied.
+[[www.placeholder.com/img.png|alt=denoised]]
+- A Laplacian filter with a kernel size of 3x3 is applied to the image. The maximum of this across the H, S and V channels is taken in order to convert this into a single channel.
+[[www.placeholder.com/img.png|alt=laplacian]]
+- All pixels with a Laplacian of less than 28 are set to zero. This value seems to work universally. You may have to experiment with it if you run into issues.
+[[www.placeholder.com/img.png|alt=laplacian_removed]]
+- The image is dilated using a 4x4 elliptical filter. This closes any gaps that may be present and ensures that the contours do not under-fit the flakes (therefore negatively effecting the background measurement).
+[[www.placeholder.com/img.png|alt=4x4_dilate]]
+- The image is then eroded using a 4x4 elliptical filter. This ensures that any extremely small islands or noise that survived the other filtering processes are removed.
+[[www.placeholder.com/img.png|alt=4x4_erode]]
+- The image is the "leveled". This refers to setting all pixels with a value greater than zero to one. This is necessary to make edge detection simple.
+[[www.placeholder.com/img.png|alt=leveled]]
+- A small border is added to the edges of the image. This ensures that flakes cut off at the edges of the image will be correctly processed by the contouring algorithm.
+[[www.placeholder.com/img.png|alt=bordered]]
+- Canny edge detection with a lower threshold of zero and an upper threshold of 1 is applied. This does an excellent job of extracting edges at this point. 
+[[www.placeholder.com/img.png|alt=edged]]
+- The edges are dilated using a 2x2 elliptical filter to close any holes that may be present in the edges. This is necessary for the contour extraction algorithm to work correctly.
+[[www.placeholder.com/img.png|alt=2x2_dilated]]
+- Contours are extracted from the edges created in the last step and a mask image is created where all pixels containing an image feature (non-background element) are set to 1. 
+[[www.placeholder.com/img.png|alt=mask]]
+- The background color is computed by averaging all pixels that are not covered by the mask. A background subtracted image is constructed by subtracting this background color from the original image and then converting the result to greyscale.
+[[www.placeholder.com/img.png|alt=bg_subtracted]]
