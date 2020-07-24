@@ -17,6 +17,7 @@ Operations that take more than 100 ms (such as moving a motor), have an optional
 
 - The motor controller will not save any changes made to the acceleration and velocity values. There is a way to save these values from the serial interface, but I see no reason to do that when they can just as easily be saved on the computer and set at startup time. 
 - I didn't find any documentation on the exact specifications of the serial connection used by the controller. A baud rate of 38400 seems to work though.
+- **EDIT** I discovered some instability with a baud rate of 38400. A baud rate of 115200 seems to work better.
 - The documentation states "all serial port settings (such as baud rate, etc) are irrelevant". Which I find suspect given how unreliable the serial connection seems to be.
 - The controller will echo back your command when it is sent. If you send too many commands per second, the command it echos back will sometimes be corrupted. I suspect that there is something wrong with the code on the controllers end. Everything seems to work fine if you don't send commands more than once every 50 milliseconds.
 - Motor 1 is the zoom motor and motor 2 is the focus motor (when referenced in the documentation).
