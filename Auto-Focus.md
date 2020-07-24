@@ -8,6 +8,6 @@ The auto focus works by positioning the focus motor at a range of values and tak
 
 **Note:** The routine denoises the images before calculating their Laplacian. 
 
-**Note:** The Lacplacian is calculated on 8-bit image data. I tested computing it on 32-bit image data, and it didn't make any difference.
+**Note:** The Laplacian is calculated on 8-bit image data. I tested computing it on 32-bit image data, and it didn't make any difference.
 
 Testing indicates that this is at least as accurate as manual human focusing. Unfortunately, the current optics appear to be unable to focus perfectly. The best focus achievable appears to be blurred by 5-8 pixels.
