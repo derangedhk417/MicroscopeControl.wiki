@@ -32,6 +32,18 @@ This will turn off the automatic exposure adjustment. I still need to implement 
 
 ***
 
+`camera.setExposure(float exposure)`
+
+This will set the exposure time to the specified value in milliseconds.
+
+***
+
+`float camera.getExposure()`
+
+This will return the current exposure time of the camera in milliseconds.
+
+***
+
 `NumPy.ndarray camera.getFrame(convert=False)`
 
 Retrieves a frame from the camera as a NumPy ndarray. This will have shape `(height, width, 3)`. By default, the channels will be ordered BGR. If you pass `convert=True` as an argument, this function will return an array with channels ordered RGB.
