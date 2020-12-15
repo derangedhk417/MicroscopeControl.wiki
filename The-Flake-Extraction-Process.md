@@ -54,7 +54,7 @@ The actual number of steps necessary to produce the final result is closer to 40
 [[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_7.png|alt=4x4_erode]]
 
 
-- The image is the "leveled". This refers to setting all pixels with a value greater than zero to one. This is necessary to make edge detection simple.
+- The image is then "leveled". This refers to setting all pixels with a value greater than zero to one. This is necessary to make edge detection simple.
 
 [[https://github.com/derangedhk417/MicroscopeControl/blob/master/doc_images/Figure_8.png|alt=leveled]]
 
