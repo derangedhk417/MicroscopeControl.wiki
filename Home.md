@@ -66,7 +66,7 @@ Moves the stage to the specified x and y coordinate in millimeters. If a callbac
 
 `stage.moveDelta(int x, int y, fn callback=None)`
 
-Moves the stage relative to its current position. Input values should be in millimeters. The callback function should take not arguments, if specified.
+Moves the stage relative to its current position. Input values should be in millimeters. The callback function should take no arguments, if specified.
 
 ***
 
