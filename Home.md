@@ -2,6 +2,8 @@ Welcome to the MicroscopeControl wiki!
 
 This wiki is primarily concerned with documenting all of the quirks and unexpected behaviors encountered in the hardware during the development of this code. It is divided into one page per code file (for the most part).
 
+**Note:** There is a program called `MicroscopeShell.py` in the `src/` folder that provides a simple command line interface for controlling the microscope. 
+
 ## Available Functions
 
 What follows is a list of available functions exposed by the `MicroscopeController` class. Many of these functions take a significant amount of time to execute because they do not return until the physical device has stopped moving. These functions provide an asynchronous callback functionality. See below for details.
