@@ -1,6 +1,8 @@
+## Introduction
+
 `SmartScan.py` is the single most useful part of this repository for most people. The program is designed to scan a user defined region of the microscope stage. It does this by first taking images of a sample at a low zoom and determining which regions of the sample contain interesting material. It then zooms in on those regions and takes closeup images of them. `SmartScan.py` determines whether or not a region contains interesting materials by subtracting any non-uniform background from an image, calculating the optical contrast of everything in the image and then determining the percentage of each image that has optical contrast within a desired range. 
 
-### Process Outline
+## Process Outline
 
 What follows is a step by step outline of the operation of `SmartScan.py` during a typical scan.
 
