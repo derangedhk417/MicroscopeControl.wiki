@@ -55,3 +55,31 @@ In this example, images are output to a folder called `test_scan_001`. A 25 squa
 python SmartScan.py -o test_scan_001 -b 0 5 0 5 -f 1.0 0.394711 0.330216 0.0048 -c 0.4235 1.183180 0.989850 0.001 -fr 0.45 0.55 -cr 0.04 0.2 -ap 25 1 3
 ```
 
+## Troubleshooting
+
+#### Failure to connect to focus controller
+
+If you see something like the following when running the program
+
+```
+Connecting to focus controller . . . FAIL
+Traceback (most recent call last):
+  File "SmartScan.py", line 399, in <module>
+    microscope = MicroscopeController(verbose=True)
+  File "C:\Users\LAB\Desktop\MicroscopeControl\src\MicroscopeControl.py", line 51, in __init__
+```
+
+then the program could not connect to the focus controller. This usually means that the PixeLINK Capture software is turned on and that a lens controller is selected in the `Lens` tab. Navigate to the `Lens Controller Select` dropdown in the `Lens` tab and change it to `No Controller Selected`. If this doesn't solve the problem then there is most likely a problem with the controller hardware or the connection to the computer.
+
+#### Failure to Calibrate Focus
+
+If you see something like the following
+
+```
+The focal points have been fit to a function of the form z = ax + by + c.
+RMSE of fit: 0.011773
+Fit too poor to continue.
+Please ensure that the sample is flat and level.
+```
+
+then the automatic focus mechanism of the program could not be calibrated. This could mean that the substrate is too irregular to be fit to a function of the for z = ax + by + c. It could also mean that the sample contains very tall objects at the focus points and that they are resulting in each location having multiple focal points. This could also mean that the focus range parameter `-fr/--focus-range` is either too narrow or too wide. In the former case, the system may not sweep past the focal point at each location. In the later case, the program may move so far away from the correct focus that it focuses on the fiber cable being used to supply light to the system or on another part of the optics. It may then incorrectly determine that to be a good focal point.
