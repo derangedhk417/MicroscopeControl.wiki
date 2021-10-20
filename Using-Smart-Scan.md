@@ -28,6 +28,7 @@ In order to operate correctly, `SmartScan.py` needs to be given information abou
 ### Instructions
 
 0. Place a white object (like a notecard) under the microscope, focus the microscope on it and run the automatic white balancing feature of the camera.
+   * This can be found in the PixeLINK capture software under the `Controls` tab.
 1. Determine the zoom levels that you want to use for the scan. Scans will run faster when the lower zoom level is as low as possible. Please note that lower zoom levels can increase the likelihood that a relevant piece of material will be missed.
    * Determine the physical dimensions of an image taken at each of the two zoom levels. See [Calibrating Zoom Levels Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Calibrating-Zoom-Levels#introduction)
 2. Set the position of the focus motor to half of it's maximum value (nominally 1495). 
@@ -39,4 +40,18 @@ In order to operate correctly, `SmartScan.py` needs to be given information abou
    3. Adjust the exposure time until the mean of each channel is as far to the right (higher pixel value) as possible, without oversaturating the image. 
       * Oversaturation has occurred when the rightmost part of the x-axis of the histogram (pixel value 255) is greater than zero.
       * When attempting to image materials with very poor optical contrast, it may be necessary to oversaturate the image.
+      * Write down the exposure time that you determine. This will be supplied to `SmartScan.py` as an argument later.
+   4. Repeat this process at the higher zoom level.
+4. Determine the range of coordinates on the sample that you want to scan. These coordinates must be specified as a minimum and maximum x value followed by a minimum and maximum y value (a rectangle).
+   * Ensure that images taken at both zoom levels within this range will image only the substrate. If images are taken that contain regions not on the substrate, they will interfere with the optical contrast calculation.
+5. Determine the points on the sample that should be used for focus calibration. If no points are specified at the command line, the program will use the four corners of the scan region and the center of the scan region. In cases where these locations do not contain anything to focus on, this can interfere with the automatic focus. This is only relevant for substrates that are uniform enough to contain no features to focus on.
+6. Determine the range of focus values to use when autofocusing. This is generally something like [0.45, 0.55]. This will cause the autofocus to iterate over values in this range when determining the ideal focus.
+7. Construct a set of command line arguments and pass them to `SmartScan.py` at the command line.
+
+### Example Command Lines
+
+In this example, images are output to a folder called `test_scan_001`. A 25 square millimeter rectangle is scanned with x bounds of 0 to 5 mm and y bounds of 0 to 5 mm. The higher zoom (fine zoom) used by the system is 1.0 (the maximum zoom). Images taken at this zoom have dimensions 0.394711 by 0.330216 mm. An exposure time of 4.8 ms is used at this zoom level. The lower zoom (coarse zoom) used by the system is 0.4235 (motor step 8629 of 20375). At this zoom, images have dimensions 1.183180 by 0.989850 mm. The exposure time used at this zoom is 1 ms. The focal range swept by the program is 0.45 to 0.55. Contrast values between 0.04 and 0.2 are considered interesting. When auto focusing, 25 steps are used, a single pass of the autofocus is performed and 3 images are averaged together during each step to reduce noise.
+```
+python SmartScan.py -o test_scan_001 -b 0 5 0 5 -f 1.0 0.394711 0.330216 0.0048 -c 0.4235 1.183180 0.989850 0.001 -fr 0.45 0.55 -cr 0.04 0.2 -ap 25 1 3
+```
 
