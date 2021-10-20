@@ -16,4 +16,4 @@ What follows is a step by step outline of the operation of `SmartScan.py` during
 8. The automatic focusing mentioned above is repeated at the higher zoom level. 
 9. An image is taken of each region that was deemed "interesting" by the process mentioned above. 
    * These images are saved in the specified output directory.
-10. *To Be Implemented* These images are fed into an image processing program that creates a sqlite database of flakes that can be easily searched through later.
+10. *To Be Implemented* These images are fed into an image processing program that creates a sqlite database of flakes that can be easily searched through later. The image processing program has already been implemented, but at the moment it needs to be run separately.
