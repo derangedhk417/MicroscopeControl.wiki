@@ -114,3 +114,11 @@ Please ensure that the sample is flat and level.
 ```
 
 then the automatic focus mechanism of the program could not be calibrated. This could mean that the substrate is too irregular to be fit to a function of the form z = ax + by + c. It could also mean that the sample contains very tall objects at the focus points and that they are resulting in each location having multiple focal points. This could also mean that the focus range parameter `-fr/--focus-range` is either too narrow or too wide. In the former case, the system may not sweep past the focal point at each location. In the later case, the program may move so far away from the correct focus that it focuses on the fiber cable being used to supply light to the system or on another part of the optics. It may then incorrectly determine that to be a good focal point.
+
+## General Notes and Advice
+
+#### Sample Mounting
+
+When picking a sample up off of the stage and placing it back down, the set of stage coordinates occupied by the sample will change. This would normally necessitate updating the `-b/--bounds` command line parameter. You can avoid this by hitting the `ZERO/HALT` button on the stage controller with the camera centered on the top left of the sample. This should allow you to use the same coordinates, assuming the sample hasn't been rotated.
+
+Be mindful of how well the sample is adhered to the stage when performing a scan. The stage will make thousands of small jerking motions when performing a scan. If the sample is not attached to the stage very well, it may move slightly during a scan. This will make it hard or impossible to relocate interesting flakes after a scan is done. Putting a piece of electrical tape on the bottom of a slide seems to prevent this sliding from occuring.
