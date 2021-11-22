@@ -1,29 +1,30 @@
 ## Introduction
 
-`SmartScan.py` is the single most useful part of this repository for most people. The program is designed to scan a user defined region of the microscope stage. It does this by first taking images of a sample at a low zoom and determining which regions of the sample contain interesting material. It then zooms in on those regions and takes closeup images of them. `SmartScan.py` determines whether or not a region contains interesting materials by subtracting any non-uniform background from an image, calculating the optical contrast of everything in the image and then determining the percentage of each image that has optical contrast within a desired range. 
+`Scan.py` is the single most useful part of this repository for most people. The program is designed to scan a user defined region of the microscope stage. It does this by first taking images of a sample at a low zoom and determining which regions of the sample contain interesting material. It then zooms in on those regions and takes closeup images of them. `Scan.py` determines whether or not a region contains interesting materials by subtracting any non-uniform background from an image, calculating the optical contrast of everything in the image and then determining the percentage of each image that has optical contrast within a desired range. 
 
 ## Process Outline
 
-What follows is a step by step outline of the operation of `SmartScan.py` during a typical scan.
+What follows is a step by step outline of the operation of `Scan.py` during a typical scan.
 
 1. Process command line arguments, ensure that the destination folder is empty and estimate the number of images that will be taken.
-2. Move the stage to each of the "focus points" specified at the command line and determine the ideal position of the focus motor at each point. See [Auto Focus Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Auto-Focus#introduction)
+2. Move the zoom motor to the specified lower zoom value.
+3. Move the stage to each of the "focus points" specified at the command line and determine the ideal position of the focus motor at each point. See [Auto Focus Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Auto-Focus#introduction)
    * The focal points determined in this step are fit to a plane of the form `z = a*x + b*y + c`. This plane is then used to continuously adjust the focus throughout a scan.
-3. Move the zoom motor to the specified lower zoom value and determine the background at this zoom level so it can be subtracted. 
-   * This process involves taking several images at different places on the sample and processing them to determine the background. See [Background Subtraction Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Background-Subtraction#introduction)
-4. Move the stage to every location on the sample, take several images at each location and average them together to reduce noise. 
-5. Calculate the optical contrast of each image. Subdivide the image into several smaller images and determine what percentage of each of these images has optical contrast within the range specified by the user. 
+4. Determine the background at this zoom level so it can be subtracted. 
+    * This process involves taking several images at different places on the sample and processing them to determine the background. See [Background Subtraction Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Background-Subtraction#introduction)
+5. Move the stage to every location on the sample, take several images at each location and average them together to reduce noise. 
+6. Calculate the optical contrast of each image. Subdivide the image into several smaller images and determine what percentage of each of these images has optical contrast within the range specified by the user. 
    * The size of these sub-images is determined by the size of each image that will be taken when zoomed in later.
-6. Each region with a sufficient quantity of "interesting" material is added to a list for later imaging at a higher zoom level.
-7. The zoom motor is set to the higher zoom specified by the user.
-8. The automatic focusing mentioned above is repeated at the higher zoom level. 
-9. An image is taken of each region that was deemed "interesting" by the process mentioned above. 
-   * These images are saved in the specified output directory.
-10. *To Be Implemented* These images are fed into an image processing program that creates a sqlite database of flakes that can be easily searched through later. The image processing program has already been implemented, but at the moment it needs to be run separately.
+7. Each region with a sufficient quantity of "interesting" material is added to a list for later imaging at a higher zoom level.
+8. The zoom motor is set to the higher zoom specified by the user.
+9. The automatic focusing mentioned above is repeated at the higher zoom level. 
+10. An image is taken of each region that was deemed "interesting" by the process mentioned above. 
+    * These images are saved in the specified output directory.
+11. *To Be Implemented* These images are fed into an image processing program that creates a sqlite database of flakes that can be easily searched through later. The image processing program has already been implemented, but at the moment it needs to be run separately.
 
 ## How to Use the Program
 
-In order to operate correctly, `SmartScan.py` needs to be given information about the zoom levels to use, exposure time at these zoom levels, points to automatically focus on and the location on the stage to scan. The amount of exposure time necessary to produce good images varies based on the strength of the source lamp, the zoom and the objective lens attached to the system. `SmartScan.py` also needs to know the physical dimensions of the images being taken at each zoom level.
+In order to operate correctly, `Scan.py` needs to be given information about the zoom levels to use, exposure time at these zoom levels, points to automatically focus on and the location on the stage to scan. The amount of exposure time necessary to produce good images varies based on the strength of the source lamp, the zoom and the objective lens attached to the system. `Scan.py` also needs to know the physical dimensions of the images being taken at each zoom level.
 
 ### Instructions
 
@@ -40,19 +41,19 @@ In order to operate correctly, `SmartScan.py` needs to be given information abou
    3. Adjust the exposure time until the mean of each channel is as far to the right (higher pixel value) as possible, without oversaturating the image. 
       * Oversaturation has occurred when the rightmost part of the x-axis of the histogram (pixel value 255) is greater than zero.
       * When attempting to image materials with very poor optical contrast, it may be necessary to oversaturate the image.
-      * Write down the exposure time that you determine. This will be supplied to `SmartScan.py` as an argument later.
+      * Write down the exposure time that you determine. This will be supplied to `Scan.py` as an argument later.
    4. Repeat this process at the higher zoom level.
 4. Determine the range of coordinates on the sample that you want to scan. These coordinates must be specified as a minimum and maximum x value followed by a minimum and maximum y value (a rectangle).
    * Ensure that images taken at both zoom levels within this range will image only the substrate. If images are taken that contain regions not on the substrate, they will interfere with the optical contrast calculation.
 5. Determine the points on the sample that should be used for focus calibration. If no points are specified at the command line, the program will use the four corners of the scan region and the center of the scan region. In cases where these locations do not contain anything to focus on, this can interfere with the automatic focus. This is only relevant for substrates that are uniform enough to contain no features to focus on.
 6. Determine the range of focus values to use when autofocusing. This is generally something like [0.45, 0.55]. This will cause the autofocus to iterate over values in this range when determining the ideal focus.
-7. Construct a set of command line arguments and pass them to `SmartScan.py` at the command line.
+7. Construct a set of command line arguments and pass them to `Scan.py` at the command line.
 
 ### Example Command Lines
 
 In this example, images are output to a folder called `test_scan_001`. A 25 square millimeter rectangle is scanned with x bounds of 0 to 5 mm and y bounds of 0 to 5 mm. The higher zoom (fine zoom) used by the system is 1.0 (the maximum zoom). Images taken at this zoom have dimensions 0.394711 by 0.330216 mm. An exposure time of 4.8 ms is used at this zoom level. The lower zoom (coarse zoom) used by the system is 0.4235 (motor step 8629 of 20375). At this zoom, images have dimensions 1.183180 by 0.989850 mm. The exposure time used at this zoom is 1 ms. The focal range swept by the program is 0.45 to 0.55. Contrast values between 0.04 and 0.2 are considered interesting. When auto focusing, 25 steps are used, a single pass of the autofocus is performed and 3 images are averaged together during each step to reduce noise.
 ```
-python SmartScan.py -o test_scan_001 -b 0 5 0 5 -f 1.0 0.394711 0.330216 0.0048 -c 0.4235 1.183180 0.989850 0.001 -fr 0.45 0.55 -cr 0.04 0.2 -ap 25 1 3
+python Scan.py -o test_scan_001 -b 0 5 0 5 -f 1.0 0.394711 0.330216 0.0048 -c 0.4235 1.183180 0.989850 0.001 -fr 0.45 0.55 -cr 0.04 0.2 -ap 25 1 3
 ```
 
 ## Troubleshooting
@@ -64,7 +65,7 @@ If you see something like the following when running the program
 ```
 Connecting to focus controller . . . FAIL
 Traceback (most recent call last):
-  File "SmartScan.py", line 399, in <module>
+  File "Scan.py", line 399, in <module>
     microscope = MicroscopeController(verbose=True)
   File "C:\Users\LAB\Desktop\MicroscopeControl\src\MicroscopeControl.py", line 51, in __init__
 ```
