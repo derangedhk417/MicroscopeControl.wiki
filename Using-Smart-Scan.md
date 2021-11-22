@@ -56,6 +56,36 @@ In this example, images are output to a folder called `test_scan_001`. A 25 squa
 python Scan.py -o test_scan_001 -b 0 5 0 5 -f 1.0 0.394711 0.330216 0.0048 -c 0.4235 1.183180 0.989850 0.001 -fr 0.45 0.55 -cr 0.04 0.2 -ap 25 1 3
 ```
 
+In this example, a file containing some commonly used command line arguments is used. Arguments specified in this file will be processed like regular command line arguments. If an argument is specified in both the command line and in the file, the value specified at the command line will take precedence.
+
+```
+python Scan.py -A _default_args.json -b 1.0 23 -11.5 -1 -o 2021-11-22_HOPG_90nm_SiO2
+```
+
+Here, `_default_args.json` contains the following:
+
+```
+{
+	"fine_zoom": [
+		1.0, 
+		0.3947113834247017, 
+		0.3302160593356982, 
+		0.005
+	],
+	"coarse_zoom" : [
+		0.4235, 
+		1.183180280328661, 
+		0.989850169163847, 
+		0.001
+	],
+	"material_file" : "calibration_data/_graphene_on_90nmSiO2_Silicon.json",
+	"n_processes"   : 8,
+	"layer_range"   : [1, 2]
+}
+```
+
+The `layer_range` parameter is used by `Scan.py` to calculate a range of contrast values that should be considered valid. This feature requires that a `material_file` be specified. See MATERIAL_FILES for details on this. 
+
 ## Troubleshooting
 
 #### Failure to connect to focus controller
