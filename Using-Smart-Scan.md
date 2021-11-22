@@ -84,7 +84,7 @@ Here, `_default_args.json` contains the following:
 }
 ```
 
-The `layer_range` parameter is used by `Scan.py` to calculate a range of contrast values that should be considered valid. This feature requires that a `material_file` be specified. See MATERIAL_FILES for details on this. 
+The `layer_range` parameter is used by `Scan.py` to calculate a range of contrast values that should be considered valid. This feature requires that a `material_file` be specified. See [Material Files](https://github.com/derangedhk417/MicroscopeControl/wiki/Material-Files) for details on this. 
 
 ## Troubleshooting
 
