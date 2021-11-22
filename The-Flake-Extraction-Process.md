@@ -1,3 +1,7 @@
+## IMPORTANT
+
+This is out of date. A different process is used to extract flake contours now. Documentation TBD.
+
 # Introduction
 
 This page attempts to describe the process used to extract flake geometry from an image in as much detail as possible.
