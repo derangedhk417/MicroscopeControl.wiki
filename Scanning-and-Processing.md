@@ -1,3 +1,7 @@
+### IMPORTANT NOTE
+
+This is out of date as of this writing. See [Using Smart Scan](https://github.com/derangedhk417/MicroscopeControl/wiki/Using-Smart-Scan#introduction)
+
 # Introduction
 
 This page is meant to document `Scan.py`, `ScanProcessing.py` and `ImageProcessor.py`. These three files combined (with `MicroscopeControl.py`) can be used to scan a sample and determine the location and bounds of every flake in the sample. 
