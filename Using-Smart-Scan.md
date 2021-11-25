@@ -11,7 +11,7 @@ What follows is a step by step outline of the operation of `Scan.py` during a ty
 3. Move the stage to each of the "focus points" specified at the command line and determine the ideal position of the focus motor at each point. See [Auto Focus Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Auto-Focus#introduction)
    * The focal points determined in this step are fit to a plane of the form `z = a*x + b*y + c`. This plane is then used to continuously adjust the focus throughout a scan.
 4. Determine the background at this zoom level so it can be subtracted. 
-    * This process involves taking several images at different places on the sample and processing them to determine the background. See [Background Subtraction Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Background-Subtraction#introduction)
+    * This process involves taking several images at different places on the sample and processing them to determine the background.
 5. Move the stage to every location on the sample, take several images at each location and average them together to reduce noise. 
 6. Calculate the optical contrast of each image. Subdivide the image into several smaller images and determine what percentage of each of these images has optical contrast within the range specified by the user. 
    * The size of these sub-images is determined by the size of each image that will be taken when zoomed in later.
