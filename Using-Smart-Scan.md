@@ -8,7 +8,8 @@ What follows is a step by step outline of the operation of `Scan.py` during a ty
 
 1. Process command line arguments, ensure that the destination folder is empty and estimate the number of images that will be taken.
 2. Move the zoom motor to the specified lower zoom value.
-3. Move the stage to each of the "focus points" specified at the command line and determine the ideal position of the focus motor at each point. See [Auto Focus Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Auto-Focus#introduction)
+3. Move the stage to each of the "focus points" specified at the command line and determine the ideal position of the focus motor at each point. 
+   * See `src\hardware_code\MicroscopeControl.py > MicroscopeController > autoFocus` for the code that performs this focusing.
    * The focal points determined in this step are fit to a plane of the form `z = a*x + b*y + c`. This plane is then used to continuously adjust the focus throughout a scan.
 4. Determine the background at this zoom level so it can be subtracted. 
     * This process involves taking several images at different places on the sample and processing them to determine the background.
