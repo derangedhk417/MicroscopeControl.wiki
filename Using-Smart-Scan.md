@@ -30,6 +30,7 @@ In order to operate correctly, `Scan.py` needs to be given information about the
 
 0. Place a white object (like a notecard) under the microscope, focus the microscope on it and run the automatic white balancing feature of the camera.
    * This can be found in the PixeLINK capture software under the `Controls` tab.
+   * In the `Controls` tab of the software, also ensure that `Gain` is zero, `Saturation` is 100, `Color Temperature` is off and `Gamma` is off.
 1. Determine the zoom levels that you want to use for the scan. Scans will run faster when the lower zoom level is as low as possible. Please note that lower zoom levels can increase the likelihood that a relevant piece of material will be missed.
    * Determine the physical dimensions of an image taken at each of the two zoom levels. See [Calibrating Zoom Levels Wiki Entry](https://github.com/derangedhk417/MicroscopeControl/wiki/Calibrating-Zoom-Levels#introduction)
 2. Set the position of the focus motor to half of it's maximum value (nominally 1495). 
