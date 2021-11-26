@@ -31,3 +31,53 @@ This specific file contains optical contrast values for between 1 and 10 layers 
 
 # Generating a File
 
+Material files can technically be generated with many different methods. This could include experimentally determining the optical contrast of various thicknesses of material. In practice, the easiest way to do this is with the `ContrastCalculator.py` tool in the `src/utils/` folder of this repository. This program uses classical thin-film interference calculations to estimate the optical contrast of various layer thicknesses of materials. In order to do this, it needs to have several pieces of information:
+
+1) The thickness and order of materials on the sample
+2) Which parts of the sample are considered substrate and which parts are the material you are looking for
+3) The wavelength dependent complex refractive index of the each material (usually from refractiveindex.info)
+4) The Numerical Aperture of your objective lens
+5) The angle dependence of the intensity of your source lamp
+6) The spectrum of your source lamp
+7) The wavelength response curve of your camera's image sensor
+
+Using this information, `ContrastCalculator.py` will produce a matrix of values that can be inserted into a `json` structure like the one above in order to make a "material" file. At the time of this writing, this process requires a little bit of work and is not a simple command line interface. In order to generate this structure for a new material, you need to make some changes to the code.
+
+## Generating a File
+
+`ContrastCalculator.py` is currently setup to generate a material file for HOPG on 90nm SiO2 on Silicon. 
+
+```Python
+n = np.arange(10) + 1
+d = 0.475e-9*n - 0.14e-9
+```
+
+These lines create an array of values corresponding to the thickness of 1-10 layers of graphene (in meters).
+
+```Python
+calculator = ContrastCalculatorLoader(
+	["materials/graphene.csv", "materials/quartz_thin_film.csv", "materials/silicon.csv"],
+	"cameras/IMX264.csv",
+	4000,
+	0.1,
+	heights=[3.34e-10, 90e-9],
+	lens={
+		'NA' : 0.42,
+		'spectral_domain' : [
+			435e-9,
+			655e-9
+		]
+	},
+	wavelength_resolution=256,
+	angle_resolution=256
+).getCalculator()
+```
+These lines instantiate a `ContrastCalculator` object and supply it with the information necessary to perform a calculation. In this example, the materials, from top to bottom,  are graphene, SiO2 and Silicon. The image sensor on this microscope is a Sony IMX264. The `cameras/IMX264.csv` file was produced by using GraphGrabber to extract values from the wavelength response curve in the datasheet for the image sensor. The `4000` specified under the camera is the color temperature of the source. 
+
+**Important:** Shortly before my last day, I realized that the spectrum of this source is actually not even remotely close to a black body spectrum. I used a spectrometer to measure the source spectrum immediately before the camera. The results of this measurement are in `src/utils/source_spectrum.txt`. I have not yet converted this into a file that can be used by the calculator. The calculator does support the use of a `*.csv` file for a source spectrum. Someone will have to convert it into a properly formatted csv file first. 
+
+The next argument is the source angle dependence. See `utils/ContrastCalculator.py > ContrastCalculator > setSourceSpectrumMonochrome` for details on how this parameter is used. 
+
+The `wavelength_resolution` and `angle_resolution` parameters determine how many steps are used when computing the wavelength dependent and angle dependent portions of the triple integral necessary to calculate optical contrast. They can almost always be left as is.
+
+The remaining code in this file simply modifies the height of the first element in the stack (the graphite/graphene). It performs a contrast calculation for each height and then prints these values in a structure that can be copied and pasted into a `json` file.
